@@ -1,7 +1,159 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="./manifest.json"><title>Odisha JCB Rental</title><style>body{font:16px Arial;background:#f2f4f7;color:#172b4d;margin:0}header{background:#172b4d;color:white;padding:20px;text-align:center}main{padding:16px;max-width:700px;margin:auto}article{background:white;border-radius:14px;padding:16px;margin:12px 0}a,button,select{display:block;padding:12px;margin:8px 0;border-radius:8px;font-size:16px}a,button{background:#ffcc00;color:#111;text-decoration:none;font-weight:bold;border:0}select{width:100%}small{color:#555}</style></head><body><header><h1>Odisha JCB Rental</h1><p>Company work & vacancy leads</p></header><main><article><h2>Latest public leads</h2><p id="status">Loading…</p><select id="type"><option value="all">All</option><option value="rental">Rental</option><option value="contract">Contracts</option><option value="operator">Operator jobs</option></select><div id="list"></div></article><article><h2>Search directly</h2><a href="https://www.google.com/search?q=JCB+hire+contract+Odisha">Company contracts</a><a href="https://www.google.com/search?q=JCB+rental+work+Odisha">Rental work</a><a href="https://www.google.com/search?q=JCB+operator+vacancy+Odisha">Operator jobs</a></article><p>Public search results are not verified vacancies. Confirm with the company. Never pay unknown agents.</p></main><script>
-let leads=[];const list=document.getElementById('list'),status=document.getElementById('status');
-function show(){list.replaceChildren();let rows=leads.filter(x=>document.getElementById('type').value==='all'||x.category===document.getElementById('type').value);if(!rows.length)list.textContent='No matching leads yet.';for(const x of rows){let p=document.createElement('p');p.textContent=x.title+' — '+x.source+' '+x.date;list.append(p);try{let u=new URL(x.url);if(u.protocol==='https:'){let a=document.createElement('a');a.href=u.href;a.textContent='Open source';a.target='_blank';a.rel='noopener';list.append(a)}}catch(e){}}}
-document.getElementById('type').onchange=show;
-fetch('./leads.json?'+Date.now()).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{leads=d.leads||[];status.textContent='Last search: '+(d.updated||'not yet')+' | '+leads.length+' leads';show()}).catch(()=>status.textContent='Search data not available yet.');
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odisha JCB Vacancy</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f4f7;
+  color: #172b4d;
+  margin: 0;
+}
+header {
+  background: #172b4d;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+main {
+  max-width: 700px;
+  margin: auto;
+  padding: 15px;
+}
+article {
+  background: white;
+  padding: 16px;
+  margin: 12px 0;
+  border-radius: 12px;
+}
+a {
+  display: block;
+  background: #ffcc00;
+  color: black;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+}
+select {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>Odisha JCB Vacancy</h1>
+<p>JCB Rental & Company Contract</p>
+</header>
+
+<main>
+<article>
+<h2>Latest Vacancy</h2>
+<p id="status">Loading...</p>
+
+<select id="type">
+<option value="all">All Vacancy</option>
+<option value="rental">JCB Rental</option>
+<option value="contract">Company Contract</option>
+<option value="operator">Operator Jobs</option>
+</select>
+
+<div id="list"></div>
+</article>
+
+<article>
+<h2>Direct Search</h2>
+
+<a href="https://www.google.com/search?q=JCB+hire+contract+Odisha">
+Company JCB Contract
+</a>
+
+<a href="https://www.google.com/search?q=JCB+rental+work+Odisha">
+JCB Rental Work
+</a>
+
+<a href="https://www.google.com/search?q=JCB+operator+vacancy+Odisha">
+Operator Vacancy
+</a>
+
+<a href="https://www.google.com/search?q=JCB+hire+JSW+Paradip">
+JSW Paradip
+</a>
+
+<a href="https://www.google.com/search?q=JCB+hire+Tata+Steel+Jajpur">
+Tata Steel Jajpur
+</a>
+
+<a href="https://www.google.com/search?q=JCB+hire+Dhamra+Port">
+Dhamra Port
+</a>
+
+</article>
+
+<p>Confirm all leads with the company before accepting work. Never pay unknown agents.</p>
+</main>
+
+<script>
+let leads = [];
+
+const list = document.getElementById("list");
+const status = document.getElementById("status");
+const type = document.getElementById("type");
+
+function show() {
+  list.replaceChildren();
+
+  const rows = leads.filter(function(x) {
+    return type.value === "all" ||
+           x.category === type.value;
+  });
+
+  if (!rows.length) {
+    list.textContent = "No matching leads found.";
+    return;
+  }
+
+  rows.forEach(function(x) {
+    const p = document.createElement("p");
+    p.textContent = x.title + " | " + x.source;
+    list.appendChild(p);
+
+    try {
+      const u = new URL(x.url);
+      if (u.protocol === "https:") {
+        const a = document.createElement("a");
+        a.href = u.href;
+        a.textContent = "Open Vacancy Source";
+        a.target = "_blank";
+        a.rel = "noopener";
+        list.appendChild(a);
+      }
+    } catch(e) {}
+  });
+}
+
+type.addEventListener("change", show);
+
+fetch("./leads.json?t=" + Date.now())
+.then(function(r) {
+  if (!r.ok) throw new Error("Load failed");
+  return r.json();
+})
+.then(function(data) {
+  leads = data.leads || [];
+  status.textContent =
+    "Last search: " + (data.updated || "Not available") +
+    " | Total leads: " + leads.length;
+  show();
+})
+.catch(function() {
+  status.textContent = "Vacancy data not available.";
+});
+</script>
+</body>
+</html>
