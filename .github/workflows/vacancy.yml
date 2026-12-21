@@ -1,0 +1,63 @@
+name: Odisha Vacancy Search
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 */6 * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Search vacancies
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.parse
+          import xml.etree.ElementTree as ET
+          import json
+
+          queries = [
+              "JCB rental Odisha",
+              "JCB operator vacancy Odisha",
+              "JCB hire contract Odisha",
+              "excavator rental Jajpur",
+              "JCB tender Paradip",
+              "JCB work Dhamra"
+          ]
+          leads = []
+          for q in queries:
+              url = "https://news.google.com/rss/search?" + urllib.parse.urlencode({
+                  "q": q + " when:30d",
+                  "hl": "en-IN",
+                  "gl": "IN",
+                  "ceid": "IN:en"
+              })
+              try:
+                  root = ET.fromstring(
+                      urllib.request.urlopen(url, timeout=40).read()
+                  )
+                  for item in root.findall(".//item"):
+                      leads.append({
+                          "title": item.findtext("title", ""),
+                          "url": item.findtext("link", ""),
+                          "date": item.findtext("pubDate", ""),
+                          "category": q
+                      })
+              except Exception as e:
+                  print(q, e)
+
+          if leads:
+              with open("leads.json", "w") as f:
+                  json.dump(leads, f)
+          PY
+      - name: Save results
+        run: |
+          git config user.name "Vacancy Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add leads.json
+          git diff --cached --quiet || git commit -m "Update vacancy leads"
+          git push
