@@ -1,0 +1,9 @@
+{
+  "name": "Odisha JCB Rental",
+  "short_name": "JCB Rental",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#172b4d"
+}
